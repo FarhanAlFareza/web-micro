@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Interaktif: Sejarah Komputer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #00d2ff;
+            --dark: #121212;
+            --light: #ffffff;
+            --success: #00e676;
+            --danger: #ff1744;
+            --glass-bg: rgba(25, 25, 35, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0f0c29);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--light);
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Decorative background elements */
+        .bg-shape {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .shape1 { width: 400px; height: 400px; background: var(--primary); top: -100px; left: -100px; border-radius: 50%; }
+        .shape2 { width: 300px; height: 300px; background: var(--secondary); bottom: -50px; right: -50px; border-radius: 50%; }
+
+        /* Container Utama */
+        .app-container {
+            width: 95%;
+            max-width: 900px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            max-height: 800px;
+        }
+
+        /* Header Gaya OS */
+        .window-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .window-title {
+            font-size: 0.95em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .window-controls span {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-left: 8px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            width: 100%;
+        }
+
+        #progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 12.5%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px var(--secondary);
+        }
+
+        /* Main Content Area */
+        .slides-wrapper {
+            flex-grow: 1;
+            position: relative;
+            padding: 40px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        .slides-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+        .slides-wrapper::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slides-wrapper::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+
+        /* Navigasi Slide */
+        .slide {
+            display: none;
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .slide.active { display: block; }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { 
+            font-size: 2.8em; 
+            font-weight: 800; 
+            margin-bottom: 15px; 
+            background: linear-gradient(to right, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        
+        h2 { 
+            font-size: 2em; 
+            font-weight: 600; 
+            color: var(--secondary); 
+            margin-bottom: 20px; 
+            margin-top: 10px;
+        }
+        
+        p { 
+            line-height: 1.8; 
+            font-size: 1.1em; 
+            color: rgba(255,255,255,0.85); 
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        ul li::before {
+            content: "\f058";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            color: var(--secondary);
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+
+        /* Card Generasi */
+        .gen-badge {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--secondary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: 800;
+            letter-spacing: 2px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            margin-bottom: 10px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Image Styling */
+        .hero-img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 30px rgba(138, 43, 226, 0.3);
+        }
+
+        .discussion-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin-top: 30px;
+            font-size: 1.05em;
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        /* Gaya Kuis */
+        .quiz-container {
+            background: rgba(0,0,0,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px 25px;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-align: left;
+            font-size: 1.1em;
+            color: white;
+            font-family: inherit;
+        }
+
+        .option-btn:hover:not(:disabled) { 
+            background: rgba(0, 210, 255, 0.15); 
+            border-color: var(--secondary); 
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .correct { 
+            background: rgba(0, 230, 118, 0.2) !important; 
+            color: white; 
+            border-color: var(--success); 
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.3);
+        }
+        
+        .wrong { 
+            background: rgba(255, 23, 68, 0.2) !important; 
+            color: white; 
+            border-color: var(--danger); 
+        }
+
+        /* Footer Navigasi */
+        .navigation-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-next { 
+            background: linear-gradient(135deg, var(--primary), #b388ff); 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .btn-next:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.6);
+        }
+
+        .btn-prev { 
+            background: rgba(255,255,255,0.1); 
+            color: white; 
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-prev:hover:not(:disabled) {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn:disabled { 
+            opacity: 0.4; 
+            cursor: not-allowed; 
+            box-shadow: none;
+            transform: none;
+        }
+
+        .completion-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--success), #69f0ae);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .summary-box {
+            text-align: left; 
+            background: rgba(0,0,0,0.2); 
+            padding: 25px; 
+            border-radius: 20px; 
+            margin-top: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-shape shape1"></div>
+<div class="bg-shape shape2"></div>
+
+<div class="app-container">
+    <div class="window-header">
+        <div class="window-title"><i class="fas fa-microchip"></i> Sejarah & Perkembangan Komputer</div>
+        <div class="window-controls">
+            <span style="background: #ff5f56;"></span>
+            <span style="background: #ffbd2e;"></span>
+            <span style="background: #27c93f;"></span>
+        </div>
+    </div>
+    
+    <div class="progress-bar"><div id="progress"></div></div>
+
+    <div class="slides-wrapper">
+        <!-- Slide 1: Welcome -->
+        <div class="slide active" id="s1">
+            <center>
+                <img src="modern_computer.png" alt="Modern Computer" class="hero-img">
+                <h1>Selamat Datang!</h1>
+                <p>Mari kita jelajahi perjalanan panjang teknologi komputer dari masa lalu hingga masa depan. Bersiaplah untuk takjub dengan evolusinya!</p>
+                <div class="discussion-box">
+                    <strong><i class="fas fa-lightbulb" style="color:var(--secondary);"></i> Diskusi:</strong> Menurutmu, bagaimana komputer bisa berkembang pesat dan menjadi sepintar sekarang?
+                </div>
+            </center>
+        </div>
+
+        <!-- Slide 2: Generasi 1 -->
+        <div class="slide" id="s2">
+            <center><img src="gen1.png" alt="Generasi 1" class="hero-img" style="max-height: 200px; width: auto; margin-bottom: 15px;"></center>
+            <span class="gen-badge"><i class="far fa-clock"></i> 1940 - 1956</span>
+            <h2>Komputer Generasi Pertama</h2>
+            <p>Menggunakan <b style="color:var(--secondary)">Tabung Vakum</b> sebagai komponen utama. Ukurannya sangat raksasa, menghasilkan panas berlebih, dan membutuhkan listrik yang luar biasa tinggi. Hanya bisa menjalankan instruksi bahasa mesin sederhana.</p>
+            <ul>
+                <li>Ukuran raksasa (seringkali memenuhi satu ruangan penuh)</li>
+                <li>Media input: Kartu berlubang (Punch Card) dan pita kertas</li>
+                <li>Proses kerja lambat dan kapasitas penyimpanan sangat kecil</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Generasi 2 -->
+        <div class="slide" id="s3">
+            <center><img src="gen2.png" alt="Generasi 2" class="hero-img" style="max-height: 200px; width: auto; margin-bottom: 15px;"></center>
+            <span class="gen-badge"><i class="far fa-clock"></i> 1956 - 1963</span>
+            <h2>Komputer Generasi Kedua</h2>
+            <p>Menggunakan <b style="color:var(--secondary)">Transistor</b> untuk menggantikan tabung vakum. Penemuan ini merupakan revolusi yang membuat komputer menjadi jauh lebih kecil, lebih cepat, dan lebih hemat energi.</p>
+            <ul>
+                <li>Mulai menggunakan bahasa pemrograman tingkat tinggi (COBOL, FORTRAN)</li>
+                <li>Penyimpanan data mulai bergeser ke inti magnetik</li>
+                <li>Lebih andal dan efisien dibanding generasi pertama</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Generasi 3 -->
+        <div class="slide" id="s4">
+            <center><img src="gen3.png" alt="Generasi 3" class="hero-img" style="max-height: 200px; width: auto; margin-bottom: 15px;"></center>
+            <span class="gen-badge"><i class="far fa-clock"></i> 1964 - 1971</span>
+            <h2>Komputer Generasi Ketiga</h2>
+            <p>Ditemukannya <b style="color:var(--secondary)">IC (Integrated Circuit)</b> atau sirkuit terpadu. Transistor dikecilkan dan ditempatkan pada chip silikon, yang meningkatkan kecepatan dan efisiensi secara drastis.</p>
+            <ul>
+                <li>Pengguna mulai berinteraksi menggunakan keyboard dan monitor (bukan lagi punch card)</li>
+                <li>Mampu menjalankan <i>multitasking</i> berkat sistem operasi</li>
+                <li>Mulai diproduksi massal karena lebih murah dan kecil</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Generasi 4 -->
+        <div class="slide" id="s5">
+            <center><img src="gen4.png" alt="Generasi 4" class="hero-img" style="max-height: 200px; width: auto; margin-bottom: 15px;"></center>
+            <span class="gen-badge"><i class="far fa-clock"></i> 1971 - Sekarang</span>
+            <h2>Komputer Generasi Keempat</h2>
+            <p>Era <b style="color:var(--secondary)">Mikroprosesor</b>. Ribuan sirkuit terpadu (IC) disatukan ke dalam satu chip silikon tunggal. Komputer yang tadinya sebesar ruangan kini bisa diletakkan di atas meja, bahkan di genggaman tangan.</p>
+            <ul>
+                <li>Munculnya Personal Computer (PC), Laptop, dan Smartphone</li>
+                <li>Mulai terhubung membentuk jaringan global (Internet)</li>
+                <li>Perkembangan antarmuka pengguna grafis (GUI) dan mouse</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Generasi 5 -->
+        <div class="slide" id="s6">
+            <center><img src="modern_computer.png" alt="Generasi 5" class="hero-img" style="max-height: 200px; width: auto; margin-bottom: 15px;"></center>
+            <span class="gen-badge"><i class="far fa-clock"></i> Masa Depan</span>
+            <h2>Komputer Generasi Kelima</h2>
+            <p>Berfokus pada <b style="color:var(--secondary)">Kecerdasan Buatan (AI)</b>. Dirancang untuk memiliki kemampuan belajar, beradaptasi, dan merespons bahasa alami manusia.</p>
+            <ul>
+                <li>Menggunakan pemrosesan paralel dan komputasi kuantum</li>
+                <li>Pengembangan sistem pakar dan <i>machine learning</i></li>
+                <li>Mampu menyelesaikan masalah kompleks secara mandiri tanpa instruksi spesifik</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Kuis -->
+        <div class="slide" id="s7">
+            <h2>Waktunya Berlatih! <i class="fas fa-gamepad" style="color:var(--secondary)"></i></h2>
+            <p>Mari uji pemahamanmu tentang sejarah generasi komputer yang baru saja dibahas.</p>
+            <div class="quiz-container">
+                <p id="question-text" style="font-size:1.2em; font-weight:600;">Komponen utama komputer generasi pertama adalah...</p>
+                <div id="options">
+                    <button class="option-btn" onclick="checkAnswer(this, 'wrong')"><i class="fas fa-circle-notch"></i> a) Transistor</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'wrong')"><i class="fas fa-circle-notch"></i> b) Mikroprosesor</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'correct')"><i class="fas fa-circle-notch"></i> c) Tabung Vakum</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'wrong')"><i class="fas fa-circle-notch"></i> d) Sirkuit Terpadu (IC)</button>
+                </div>
+                <div id="quiz-feedback" style="margin-top: 20px; font-weight: 600; font-size: 1.1em; display: none; padding: 15px; border-radius: 10px;"></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Penutup -->
+        <div class="slide" id="s8">
+            <center>
+                <div class="completion-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h1>Luar Biasa!</h1>
+                <p>Kamu telah menyelesaikan perjalanan sejarah perkembangan komputer.</p>
+                
+                <div class="summary-box">
+                    <b style="color:var(--secondary); font-size: 1.2em; display:block; margin-bottom: 15px;"><i class="fas fa-clipboard-check"></i> Kesimpulan:</b>
+                    <ul>
+                        <li>Komputer berevolusi dari alat hitung mekanis yang sangat besar menjadi perangkat pintar seukuran genggaman tangan.</li>
+                        <li>Setiap generasi (Tabung Vakum > Transistor > IC > Mikroprosesor > AI) membawa lonjakan efisiensi dan kecepatan.</li>
+                        <li>Teknologi ini telah mengubah total cara manusia bekerja, berkomunikasi, dan hidup bersosial.</li>
+                    </ul>
+                </div>
+            </center>
+        </div>
+    </div>
+
+    <!-- Navigasi -->
+    <div class="navigation-controls">
+        <button class="btn btn-prev" id="prevBtn" onclick="changeSlide(-1)" disabled><i class="fas fa-arrow-left"></i> Sebelumnya</button>
+        <button class="btn btn-next" id="nextBtn" onclick="changeSlide(1)">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+
+    function changeSlide(direction) {
+        // Sembunyikan slide aktif
+        document.getElementById(`s${currentSlide}`).classList.remove('active');
+        
+        // Update index
+        currentSlide += direction;
+        
+        // Scroll to top of wrapper
+        document.querySelector('.slides-wrapper').scrollTop = 0;
+        
+        // Tampilkan slide baru
+        document.getElementById(`s${currentSlide}`).classList.add('active');
+
+        // Update Tombol
+        document.getElementById('prevBtn').disabled = (currentSlide === 1);
+        if (currentSlide === totalSlides) {
+            document.getElementById('nextBtn').innerHTML = "Selesai <i class='fas fa-check-circle'></i>";
+            document.getElementById('nextBtn').style.background = "linear-gradient(135deg, var(--success), #00c853)";
+            document.getElementById('nextBtn').style.boxShadow = "0 4px 15px rgba(0, 230, 118, 0.4)";
+        } else {
+            document.getElementById('nextBtn').innerHTML = "Selanjutnya <i class='fas fa-arrow-right'></i>";
+            document.getElementById('nextBtn').style.background = "linear-gradient(135deg, var(--primary), #b388ff)";
+            document.getElementById('nextBtn').style.boxShadow = "0 4px 15px rgba(138, 43, 226, 0.4)";
+        }
+
+        // Update Progress
+        const progress = (currentSlide / totalSlides) * 100;
+        document.getElementById('progress').style.width = progress + "%";
+    }
+
+    function checkAnswer(btn, type) {
+        const feedback = document.getElementById('quiz-feedback');
+        const buttons = document.querySelectorAll('.option-btn');
+        
+        // Reset buttons
+        buttons.forEach(b => {
+            b.classList.remove('correct', 'wrong');
+            b.disabled = true;
+            b.style.opacity = '0.6';
+        });
+        
+        btn.style.opacity = '1';
+
+        feedback.style.display = 'block';
+        if (type === 'correct') {
+            btn.classList.add('correct');
+            feedback.innerHTML = "<i class='fas fa-check-circle'></i> Tepat Sekali! Tabung vakum adalah komponen utama komputer generasi pertama.";
+            feedback.style.background = "rgba(0, 230, 118, 0.2)";
+            feedback.style.color = "var(--success)";
+            feedback.style.borderLeft = "4px solid var(--success)";
+        } else {
+            btn.classList.add('wrong');
+            feedback.innerHTML = "<i class='fas fa-times-circle'></i> Ups, kurang tepat. Jawaban yang benar adalah Tabung Vakum.";
+            feedback.style.background = "rgba(255, 23, 68, 0.2)";
+            feedback.style.color = "#ff4081";
+            feedback.style.borderLeft = "4px solid var(--danger)";
+            
+            // Highlight the correct answer
+            const correctBtn = Array.from(buttons).find(b => b.getAttribute('onclick').includes('correct'));
+            if(correctBtn) {
+                correctBtn.classList.add('correct');
+                correctBtn.style.opacity = '1';
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
